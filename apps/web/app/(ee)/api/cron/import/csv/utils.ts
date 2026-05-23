@@ -63,7 +63,7 @@ export async function sendCsvImportEmails({
   const ownerEmail = workspace?.users[0].user.email ?? "";
 
   if (count > 0) {
-    sendEmail({
+    await sendEmail({
       subject: `Your CSV links have been imported!`,
       to: ownerEmail,
       react: LinksImported({
@@ -79,7 +79,7 @@ export async function sendCsvImportEmails({
   }
 
   if (errorLinks.length > 0) {
-    sendEmail({
+    await sendEmail({
       subject: `Some CSV links failed to import`,
       to: ownerEmail,
       react: LinksImportErrors({
